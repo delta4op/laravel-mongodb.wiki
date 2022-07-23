@@ -1,5 +1,3 @@
-# Laravel mongodb
-
 This package is a laravel friendly wrapper around [mongodb-odm](https://github.com/doctrine/mongodb-odm) library which provides a PHP object mapping functionality for MongoDB. This package which supports multiple connections and multi-collection transactions (use with caution).
 
 ## Installation
