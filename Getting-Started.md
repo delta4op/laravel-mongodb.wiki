@@ -1,5 +1,3 @@
-# Installation
-
 ## Setup
 Add repository link in `composer.json`
 ```json
