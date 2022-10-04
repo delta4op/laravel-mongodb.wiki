@@ -20,6 +20,7 @@ php artisan vendor:publish --tag=":laravel-mongodb-config"
 # Configuration file `mongodb.php`
 - `dsn`, `database` and `paths` fields are mandatory and other fields are optional
 - The config file can have multiple connections
+- View [this](https://github.com/delta4op/laravel-mongodb/wiki/Architecture#configuration-file) for more details on configuration files.
 ```php
 <?php
 
