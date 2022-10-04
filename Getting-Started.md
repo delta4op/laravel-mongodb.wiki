@@ -1,5 +1,6 @@
-## Installation
+# Installation
 
+## Setup
 Add repository link in `composer.json`
 ```json
 "repositories": [
@@ -18,7 +19,7 @@ Run following to publish the config file `config/mongodb.php`
 php artisan vendor:publish --tag=":laravel-mongodb-config"
 ```
 
-## Configuration `mongodb.php`
+## Configuration file `mongodb.php`
 - `dsn`, `database` and `paths` fields are mandatory and other fields are optional
 - The config file can have multiple connections
 ```php
