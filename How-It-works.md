@@ -2,10 +2,12 @@
 
 This library uses an [odm](https://www.doctrine-project.org/projects/doctrine-mongodb-odm/en/2.3/index.html) (object document mapper ) provided doctrine under the hood. 
 
-One class should be created for each document and embedded document. The document and embedded document classes have metadata information in comments such as collection name, field name, field type and much more. Using these metadata, the odm maps the mongodb data with php object.
+One class should represent a **Document** or **EmbeddedDocument** of your mongodb bson object. All we need to do is provide ODM with some mapping information so that it knows how to consume the objects and persist them to the database. Thus mapping information is provided with comments in the php class.
 
-# Document and Embedded Document
-Sample document
+**QueryBuilder** and **Repositories** are used to fetch documents from database. Then ODM converts the bson documents into php classes based on the mapping information provided in these classes. Then **DocumentManager** is used to save/update the documents in mongodb. 
+
+# Documents & EmbeddedDocuments
+Following is a bson document from our mongodb database
 ```son
 {
   "_id": ObjectId('asdfasdasfasdasdsad'),
