@@ -2,6 +2,7 @@
 
 This library uses an object document mapper under the hood. Which simply means One class should be created for each document and embedded document. The document and embedded document classes have metadata information in comments such as collection name, field name, field type and much more. Using these metadata, the odm maps the mongodb data with php object.
 
+# Document and Embedded Document
 Sample document
 ```son
 {
@@ -219,4 +220,50 @@ class Address extends EmbeddedDocument {
        return $this;
     }
 }
+```
+
+# Saving Documents
+This library provides a Document Manager `Delta4op\Mongodb\Managers` which is used to save/update documents
+
+** example:**
+```php
+$user = (new User)
+         ->setFirstName("foo")
+         ->setLastName("foo");
+
+$dm = Mongodb::manager();
+$dm->persist($user);
+$dm->flush();
+```
+
+# Querying documents
+Repository and query builders are used to fetch documents
+
+**example: repository**
+```php
+$repository = User::repository();
+
+$repository->findAll();
+
+$repository->find(3142);
+
+$repository->findBy([
+   'status' => 'ACTIVE'
+]);
+
+$repository->findBy([
+   'status' => 'ACTIVE'
+]);
+```
+
+**example: query builder**
+```php
+$qb = User::queryBuilder();
+
+$qb->getQuery()->execute(); // returns cursor
+$qb->getQuery()->execute()->toArray(); // returns array
+
+$qb->field('status')->equals('ACTIVE')->getQuery()->execute();
+
+$qb->field('status')->equals('ACTIVE')->limit(10)->skip(20)->getQuery()->toArray();
 ```
