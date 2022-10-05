@@ -1,6 +1,8 @@
 # Overview
 
-This library uses an object document mapper under the hood. Which simply means One class should be created for each document and embedded document. The document and embedded document classes have metadata information in comments such as collection name, field name, field type and much more. Using these metadata, the odm maps the mongodb data with php object.
+This library uses an [odm](https://www.doctrine-project.org/projects/doctrine-mongodb-odm/en/2.3/index.html) (object document mapper ) provided doctrine under the hood. 
+
+One class should be created for each document and embedded document. The document and embedded document classes have metadata information in comments such as collection name, field name, field type and much more. Using these metadata, the odm maps the mongodb data with php object.
 
 # Document and Embedded Document
 Sample document
