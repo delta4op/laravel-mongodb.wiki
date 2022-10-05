@@ -1,0 +1,222 @@
+# Overview
+
+This library uses an object document mapper under the hood. Which simply means One class should be created for each document and embedded document. The document and embedded document classes have metadata information in comments such as collection name, field name, field type and much more. Using these metadata, the odm maps the mongodb data with php object.
+
+Sample document
+```son
+{
+  "_id": ObjectId('asdfasdasfasdasdsad'),
+  "firstName": "John",
+   "lastName": "Snow"
+  "address": {
+      "line1": "line1",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India"
+   },
+  "hobbies": ["Football", "Gaming"],
+  "accounts": [
+      {"id": "A1","name": "FOO"},
+      {"id": "A2","name": "BAR"}
+   ]
+}
+```
+
+Below is how the document and embedded document will look like
+```php
+namespace App\Mongo\Documents;
+
+use Doctrine\ODM\MongoDB\Mapping\Annotations as ODM;
+use Delta4op\Mongodb\Documents\Document;
+use Doctrine\Common\Collections\ArrayCollection;
+
+/**
+ * @ODM\Document(
+ *     collection="users",
+ *     repositoryClass=App\Mongo\Repositories\UserRepository::class
+ * )
+ * @ODM\HasLifecycleCallbacks
+ */
+class User extends Document {
+
+    /**
+     * @var int
+     * @ODM\Id
+     */
+    private $id;
+
+   /**
+     * @var string
+     * @ODM\Field(type="string")
+     */
+    private $firstName;
+
+   /**
+     * @var string
+     * @ODM\Field(type="string")
+     */
+    private $lastName;
+
+   /**
+     * @var string
+     * @ODM\EmbedOne(targetClass=App\Mongo\Documents\Address::class)
+     */
+    private $address;
+
+   /**
+     * @var string[]
+     * @ODM\Field(type="collection")
+     */
+    private $hobbies;
+
+   /**
+     * @var ArrayCollection & Account[]
+     * @ODM\EmbedMany(targetClass=App\Mongo\Documents\Account::class)
+     */
+    private $accounts;
+
+    public function __construct()
+    {
+        $this->accounts = new ArrayCollection;
+    }
+
+    public function getId(): string
+    {
+        return $this->id;
+    }
+
+    public function getFirstName(): ?string
+    {
+        return $this->firstName;
+    }
+
+    public function setFirstName(string $value): User
+    {
+       $this->firstName = $value;
+       return $this;
+    }
+
+    public function getLastName(): ?string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(string $value): User
+    {
+       $this->lastName = $value;
+       return $this;
+    }
+
+    public function getHobbies(): array
+    {
+        return $this->hobbies;
+    }
+
+    public function setHobbies(array $values): User
+    {
+       $this->hobbies = $values;
+       return $this;
+    }
+
+    public function setFirstName(Address $value): User
+    {
+       $this->address = $value;
+       return $this;
+    }
+
+    public function getAddress(): Address|null
+    {
+        return $this->address;
+    }
+
+    public function setAccounts(ArrayCollection $accounts): User
+    {
+       $this->accounts = $accounts;
+       return $this;
+    }
+
+    public function addAccount(Account $account): User
+    {
+       $this->accounts->add($account);
+       return $this;
+    }
+
+    public function getAccounts(): ArrayCollection
+    {
+        return $this->accounts;
+    }
+}
+
+/**
+ * @ODM\EmbededDocument
+ */
+class Address extends EmbeddedDocument {
+    /**
+     * @var ?string
+     * @ODM\Field(type="string")
+     */
+    private $line1;
+
+   /**
+     * @var ?string
+     * @ODM\Field(type="string")
+     */
+    private $city;
+
+   /**
+     * @var ?string
+     * @ODM\Field(type="string")
+     */
+    private $state;
+
+   /**
+     * @var ?string
+     * @ODM\Field(type="string")
+     */
+    private $country;
+
+    public function getLine1(): ?string
+    {
+        return $this->line1;
+    }
+
+    public function setLine1(string $value): User
+    {
+       $this->line1 = $value;
+       return $this;
+    }
+
+    public function getCity(): ?string
+    {
+        return $this->city;
+    }
+
+    public function setCity(string $value): Address
+    {
+       $this->city = $value;
+       return $this;
+    }
+
+    public function getState(): ?string
+    {
+        return $this->state;
+    }
+
+    public function setState(string $value): Address
+    {
+       $this->state = $value;
+       return $this;
+    }
+
+    public function getCountry(): ?string
+    {
+        return $this->country;
+    }
+
+    public function setCountry(string $value): Address
+    {
+       $this->country = $value;
+       return $this;
+    }
+}
+```
